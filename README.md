@@ -27,7 +27,7 @@ Program ini mengimplementasikan **Fuzzy Logic Inference System (Metode Mamdani)*
 ## Struktur File
 
 ```
-📦 project/
+project/
 ├── main.py   ← Program utama
 ├── restoran.xlsx       ← File input (harus ada di folder yang sama)
 ├── peringkat.xlsx      ← File output (dibuat otomatis)
