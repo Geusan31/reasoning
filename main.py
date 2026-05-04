@@ -337,7 +337,7 @@ def tampilkan_hasil(top5):
     Menampilkan 5 restoran terbaik ke konsol dengan format rapi.
     """
     print("\n" + "=" * 65)
-    print("   SISTEM FUZZY LOGIC - 5 RESTORAN TERBAIK DI KOTA BANDUNG")
+    print("   SISTEM FUZZY LOGIC - KELOMPOK 3   ")
     print("=" * 65)
     print(
         f"{'No':<5} {'ID':>5} {'Kualitas Servis':>17} {'Harga (Rp)':>14} {'Skor':>10}"
