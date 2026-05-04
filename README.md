@@ -1,21 +1,21 @@
-# 🍽️ Sistem Fuzzy Logic — Kelompok 3
+# Sistem Fuzzy Logic — Kelompok 3
 
 > **Kecerdasan Buatan | S1 Rekayasa Perangkat Lunak**
 
 ---
 
-## 📋 Deskripsi
+## Deskripsi
 
 Program ini mengimplementasikan **Fuzzy Logic Inference System (Metode Mamdani)** untuk memilih 5 restoran terbaik dari 100 data restoran kota Bandung berdasarkan:
 
 - **Kualitas Servis** — rentang nilai 1 hingga 100
 - **Harga** — rentang Rp 25.000 hingga Rp 55.000
 
-> ⚠️ **Catatan:** Tidak ada library fuzzy yang digunakan. Semua proses fuzzy diimplementasikan dari nol.
+> **Catatan:** Tidak ada library fuzzy yang digunakan. Semua proses fuzzy diimplementasikan dari nol.
 
 ---
 
-## ⚙️ Persyaratan
+## Persyaratan
 
 | Komponen | Keterangan                          |
 | -------- | ----------------------------------- |
@@ -24,11 +24,11 @@ Program ini mengimplementasikan **Fuzzy Logic Inference System (Metode Mamdani)*
 
 ---
 
-## 📁 Struktur File
+## Struktur File
 
 ```
 📦 project/
-├── fuzzy_restoran.py   ← Program utama
+├── main.py   ← Program utama
 ├── restoran.xlsx       ← File input (harus ada di folder yang sama)
 ├── peringkat.xlsx      ← File output (dibuat otomatis)
 └── README.md           ← File ini
@@ -36,7 +36,7 @@ Program ini mengimplementasikan **Fuzzy Logic Inference System (Metode Mamdani)*
 
 ---
 
-## ▶️ Cara Menjalankan
+## Cara Menjalankan
 
 1. Pastikan file `restoran.xlsx` berada di folder yang sama dengan `fuzzy_restoran.py`.
 
@@ -58,7 +58,7 @@ Program ini mengimplementasikan **Fuzzy Logic Inference System (Metode Mamdani)*
 
 ---
 
-## 📥 Format File Input (`restoran.xlsx`)
+## Format File Input (`restoran.xlsx`)
 
 | Kolom             | Keterangan                            |
 | ----------------- | ------------------------------------- |
@@ -71,7 +71,7 @@ Program ini mengimplementasikan **Fuzzy Logic Inference System (Metode Mamdani)*
 
 ---
 
-## 📤 Format File Output (`peringkat.xlsx`)
+## Format File Output (`peringkat.xlsx`)
 
 | Kolom             | Keterangan                 |
 | ----------------- | -------------------------- |
@@ -83,7 +83,7 @@ Program ini mengimplementasikan **Fuzzy Logic Inference System (Metode Mamdani)*
 
 ---
 
-## 🧠 Desain Fuzzy System
+## Desain Fuzzy System
 
 ### Input 1 — Kualitas Servis
 
