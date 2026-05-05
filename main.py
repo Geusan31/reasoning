@@ -10,6 +10,10 @@
 
 import openpyxl  # Hanya untuk baca/tulis file Excel
 
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+import numpy as np
+
 # ============================================================
 # BAGIAN 1: MEMBACA DATA DARI FILE
 # ============================================================
@@ -114,7 +118,7 @@ def fuzzifikasi_kualitas(kualitas):
     Range: 1 - 100
     Himpunan linguistik: Rendah, Sedang, Tinggi
     """
-    rendah = trapesium_kiri(kualitas, 1, 1, 30, 50)
+    rendah = trapesium_kiri(kualitas, 1, 25, 30, 50)
     sedang = segitiga(kualitas, 30, 50, 70)
     tinggi = trapesium_kanan(kualitas, 50, 70, 100, 100)
     return {"rendah": rendah, "sedang": sedang, "tinggi": tinggi}
@@ -264,6 +268,111 @@ def defuzzifikasi(alpha, n_titik=200):
 
 
 # ============================================================
+# BAGIAN 5B: VISUALISASI FUNGSI KEANGGOTAAN
+# ============================================================
+
+
+def plot_kualitas_servis(simpan=True, nama_file="plot_kualitas.png"):
+    x = np.linspace(1, 100, 500)
+    rendah = [trapesium_kiri(v, 1, 1, 30, 50) for v in x]
+    sedang = [segitiga(v, 30, 50, 70) for v in x]
+    tinggi = [trapesium_kanan(v, 50, 70, 100, 100) for v in x]
+
+    plt.figure(figsize=(8, 4))
+    plt.plot(x, rendah, color="#534AB7", lw=2, label="Rendah (trapesium kiri)")
+    plt.plot(x, sedang, color="#0F6E56", lw=2, label="Sedang (segitiga)")
+    plt.plot(x, tinggi, color="#993C1D", lw=2, label="Tinggi (trapesium kanan)")
+    plt.fill_between(x, rendah, alpha=0.08, color="#534AB7")
+    plt.fill_between(x, sedang, alpha=0.08, color="#0F6E56")
+    plt.fill_between(x, tinggi, alpha=0.08, color="#993C1D")
+
+    plt.title("Fungsi Keanggotaan — Kualitas Servis (1–100)")
+    plt.xlabel("Kualitas Servis")
+    plt.ylabel("Derajat Keanggotaan (μ)")
+    plt.ylim(0, 1.1)
+    plt.xlim(1, 100)
+    plt.xticks([1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
+    plt.yticks([0, 0.25, 0.5, 0.75, 1.0])
+    plt.legend(loc="upper right", fontsize=9)
+    plt.grid(alpha=0.2)
+    plt.tight_layout()
+    if simpan:
+        plt.savefig(nama_file, dpi=150)
+        print(f"Grafik disimpan: {nama_file}")
+    plt.show()
+
+
+def plot_harga(simpan=True, nama_file="plot_harga.png"):
+    x = np.linspace(25000, 55000, 500)
+    murah = [trapesium_kiri(v, 25000, 25000, 31000, 37000) for v in x]
+    sedang = [segitiga(v, 31000, 38000, 45000) for v in x]
+    mahal = [trapesium_kanan(v, 38000, 45000, 55000, 55000) for v in x]
+
+    plt.figure(figsize=(8, 4))
+    plt.plot(x, murah, color="#534AB7", lw=2, label="Murah (trapesium kiri)")
+    plt.plot(x, sedang, color="#0F6E56", lw=2, label="Sedang (segitiga)")
+    plt.plot(x, mahal, color="#993C1D", lw=2, label="Mahal (trapesium kanan)")
+    plt.fill_between(x, murah, alpha=0.08, color="#534AB7")
+    plt.fill_between(x, sedang, alpha=0.08, color="#0F6E56")
+    plt.fill_between(x, mahal, alpha=0.08, color="#993C1D")
+
+    plt.title("Fungsi Keanggotaan — Harga (Rp25.000–Rp55.000)")
+    plt.xlabel("Harga (Rp)")
+    plt.ylabel("Derajat Keanggotaan (μ)")
+    plt.ylim(0, 1.1)
+    plt.xlim(25000, 55000)
+    xtick_vals = [25000, 31000, 37000, 38000, 45000, 55000]
+    plt.xticks(xtick_vals, [f"Rp{v//1000}k" for v in xtick_vals], rotation=15)
+    plt.yticks([0, 0.25, 0.5, 0.75, 1.0])
+    plt.legend(loc="upper right", fontsize=9)
+    plt.grid(alpha=0.2)
+    plt.tight_layout()
+    if simpan:
+        plt.savefig(nama_file, dpi=150)
+        print(f"Grafik disimpan: {nama_file}")
+    plt.show()
+
+
+def plot_kelayakan(simpan=True, nama_file="plot_kelayakan.png"):
+    x = np.linspace(0, 100, 500)
+    stl = [trapesium_kiri(v, 0, 0, 15, 30) for v in x]
+    tl = [segitiga(v, 15, 30, 45) for v in x]
+    cl = [segitiga(v, 30, 50, 70) for v in x]
+    l = [segitiga(v, 55, 70, 85) for v in x]
+    sl = [trapesium_kanan(v, 70, 85, 100, 100) for v in x]
+
+    colors = ["#A32D2D", "#BA7517", "#5F5E5A", "#0F6E56", "#534AB7"]
+    labels = [
+        "Sangat Tidak Layak (trapesium kiri)",
+        "Tidak Layak (segitiga)",
+        "Cukup Layak (segitiga)",
+        "Layak (segitiga)",
+        "Sangat Layak (trapesium kanan)",
+    ]
+    datasets = [stl, tl, cl, l, sl]
+
+    plt.figure(figsize=(9, 4))
+    for data, color, label in zip(datasets, colors, labels):
+        plt.plot(x, data, color=color, lw=2, label=label)
+        plt.fill_between(x, data, alpha=0.07, color=color)
+
+    plt.title("Fungsi Keanggotaan — Output Kelayakan (0–100)")
+    plt.xlabel("Skor Kelayakan")
+    plt.ylabel("Derajat Keanggotaan (μ)")
+    plt.ylim(0, 1.1)
+    plt.xlim(0, 100)
+    plt.xticks([0, 15, 30, 45, 50, 55, 70, 85, 100])
+    plt.yticks([0, 0.25, 0.5, 0.75, 1.0])
+    plt.legend(loc="upper right", fontsize=8)
+    plt.grid(alpha=0.2)
+    plt.tight_layout()
+    if simpan:
+        plt.savefig(nama_file, dpi=150)
+        print(f"Grafik disimpan: {nama_file}")
+    plt.show()
+
+
+# ============================================================
 # BAGIAN 6: PIPELINE UTAMA - HITUNG SKOR SEMUA RESTORAN
 # ============================================================
 
@@ -371,6 +480,11 @@ if __name__ == "__main__":
 
     # Tampilkan di konsol
     tampilkan_hasil(top5)
+    
+    print("\nMen-generate grafik fungsi keanggotaan...")
+    plot_kualitas_servis()
+    plot_harga()
+    plot_kelayakan()
 
     # Simpan ke file
     simpan_output(top5, OUTPUT_FILE)
